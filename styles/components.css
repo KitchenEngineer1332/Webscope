@@ -1,0 +1,190 @@
+/* =========================================================
+   WebScope — Component Styles
+   Responsibility:
+   - Panels
+   - Metrics
+   - UI blocks
+   - Visual affordances
+   ========================================================= */
+
+/* -----------------------------
+   Panel Surface
+------------------------------ */
+.panel {
+  background: linear-gradient(
+    145deg,
+    var(--color-bg-secondary),
+    var(--color-bg-primary)
+  );
+  border: 1px solid var(--color-border-soft);
+  box-shadow: var(--shadow-soft);
+}
+
+/* -----------------------------
+   Metric Cards (Privacy)
+------------------------------ */
+.metric {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.metric-label {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  letter-spacing: 0.02em;
+}
+
+.metric-value {
+  font-size: var(--text-sm);
+  font-family: var(--font-mono);
+  word-break: break-all;
+}
+
+/* -----------------------------
+   Risk Indicator
+------------------------------ */
+.risk-summary {
+  margin-top: var(--space-6);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--color-border-soft);
+}
+
+.risk-label {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.risk-bar {
+  position: relative;
+  height: 8px;
+  margin: var(--space-2) 0;
+  background: linear-gradient(
+    90deg,
+    var(--color-accent-green),
+    var(--color-accent-yellow),
+    var(--color-accent-red)
+  );
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.risk-fill {
+  position: absolute;
+  inset: 0;
+  width: 0%;
+  background: rgba(0, 0, 0, 0.45);
+  transition: width var(--transition-base);
+}
+
+.risk-value {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+/* -----------------------------
+   Performance Rows
+------------------------------ */
+.perf-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-2) var(--space-1);
+  border-bottom: 1px dashed var(--color-border-soft);
+  font-size: var(--text-sm);
+}
+
+.perf-row:last-child {
+  border-bottom: none;
+}
+
+/* -----------------------------
+   Waterfall Resources
+------------------------------ */
+.resource {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.resource-label {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.resource-bar {
+  height: 6px;
+  width: 0%;
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    var(--color-accent-blue),
+    var(--color-accent-indigo)
+  );
+  transition: width var(--transition-slow);
+}
+
+/* -----------------------------
+   Utility States
+------------------------------ */
+.is-warning {
+  color: var(--color-accent-yellow);
+}
+
+.is-danger {
+  color: var(--color-accent-red);
+}
+
+.is-success {
+  color: var(--color-accent-green);
+}
+
+.panel-test form {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.panel-test input {
+  flex: 1;
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-soft);
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+}
+
+.panel-test button {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  border: none;
+  background: var(--color-accent-indigo);
+  color: white;
+  cursor: pointer;
+}
+
+#test-frame {
+  width: 100%;
+  height: 420px;
+  margin-top: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-soft);
+  background: black;
+}
+#export-json {
+  margin-top: var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-soft);
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}

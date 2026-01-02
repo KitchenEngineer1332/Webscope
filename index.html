@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>WebScope — Privacy & Performance X-Ray</title>
+  <meta name="description" content="Local-first tool that reveals browser fingerprinting and website performance costs. No tracking. No backend." />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+
+  <!-- Favicon (optional) -->
+  <!-- <link rel="icon" href="assets/favicon.svg" /> -->
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <h1 class="site-title">WebScope</h1>
+    <p class="site-tagline">
+      Privacy & performance X-ray for the modern web.
+    </p>
+  </header>
+
+  <!-- Main -->
+  <main class="dashboard">
+
+    <section class="panel panel-test">
+      <header class="panel-header">
+        <h2>Test a URL</h2>
+        <p class="panel-subtitle">
+          Load a website and analyze its performance locally
+        </p>
+      </header>
+
+      <form id="url-form">
+        <input
+          type="url"
+          id="test-url"
+          placeholder="https://example.com"
+          required
+        />
+        <button type="submit">Test</button>
+      </form>
+
+      <iframe
+        id="test-frame"
+        sandbox="allow-scripts allow-same-origin"
+        loading="lazy"
+      ></iframe>
+    </section>
+
+
+    <!-- Privacy Panel -->
+    <section class="panel panel-privacy" aria-labelledby="privacy-title">
+      <header class="panel-header">
+        <h2 id="privacy-title">Privacy Fingerprint</h2>
+        <p class="panel-subtitle">
+          Signals your browser exposes to websites
+        </p>
+      </header>
+
+      <div class="metrics-grid">
+        <div class="metric">
+          <span class="metric-label">User Agent</span>
+          <strong class="metric-value" id="ua">—</strong>
+        </div>
+
+        <div class="metric">
+          <span class="metric-label">Platform</span>
+          <strong class="metric-value" id="platform">—</strong>
+        </div>
+
+        <div class="metric">
+          <span class="metric-label">Language</span>
+          <strong class="metric-value" id="language">—</strong>
+        </div>
+
+        <div class="metric">
+          <span class="metric-label">Timezone</span>
+          <strong class="metric-value" id="timezone">—</strong>
+        </div>
+
+        <div class="metric">
+          <span class="metric-label">Screen</span>
+          <strong class="metric-value" id="screen">—</strong>
+        </div>
+
+        <div class="metric">
+          <span class="metric-label">GPU</span>
+          <strong class="metric-value" id="gpu">—</strong>
+        </div>
+      </div>
+
+      <div class="risk-summary">
+        <span class="risk-label">Fingerprint Uniqueness Risk</span>
+        <div class="risk-bar">
+          <div class="risk-fill" id="risk-fill"></div>
+        </div>
+        <span class="risk-value" id="risk-value">—</span>
+      </div>
+    </section>
+
+    <!-- Performance Panel -->
+    <section class="panel panel-performance" aria-labelledby="performance-title">
+      <header class="panel-header">
+        <h2 id="performance-title">Performance X-Ray</h2>
+        <p class="panel-subtitle">
+          Page load cost and resource timing
+        </p>
+      </header>
+
+      <div class="performance-metrics">
+        <div class="perf-row">
+          <span>DNS Lookup</span>
+          <strong id="dns">—</strong>
+        </div>
+
+        <div class="perf-row">
+          <span>TCP Connect</span>
+          <strong id="tcp">—</strong>
+        </div>
+
+        <div class="perf-row">
+          <span>Time to First Byte</span>
+          <strong id="ttfb">—</strong>
+        </div>
+
+        <div class="perf-row">
+          <span>DOM Loaded</span>
+          <strong id="dom">—</strong>
+        </div>
+
+        <div class="perf-row">
+          <span>Total Load</span>
+          <strong id="load">—</strong>
+        </div>
+      </div>
+
+      <div class="waterfall" id="waterfall" aria-label="Resource loading waterfall">
+        <!-- Resource bars injected by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <button id="export-json">Export Report (JSON)</button>
+    <p>
+      <strong>WebScope</strong> runs entirely in your browser.
+      No tracking. No backend. No data leaves your device.
+    </p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/utils.js"></script>
+  <script src="js/performance.js"></script>
+  <script src="js/privacy.js"></script>
+  <script src="js/ui.js" defer></script>
+
+</body>
+</html>
